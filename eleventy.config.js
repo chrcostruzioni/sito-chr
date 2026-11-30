@@ -48,7 +48,6 @@ export default function (cfg) {
   cfg.addPassthroughCopy({ "src/media": "media" });
   cfg.addPassthroughCopy({ "src/admin": "admin" });
   cfg.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
-  cfg.addPassthroughCopy({ "src/_redirects": "_redirects" });
   cfg.addFilter("perCategoria", (lavori, c) => lavori.filter(l => (l.categorie || []).includes(c)));
   cfg.addFilter("video", (job, file) => (job.video || []).find(v => v.file === file) || (job.video || [])[0]);
   cfg.addFilter("trovaLavoro", (lavori, slug) => lavori.find(l => l.slug === slug));
