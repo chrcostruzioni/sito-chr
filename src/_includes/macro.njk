@@ -7,5 +7,5 @@
 {% endmacro %}
 
 {% macro card(job, L, lang) %}
-<a class="job-card" href="{{ L.lavori }}{{ job.slug }}/"><img src="{{ job.copertina | img }}" alt="{{ job['titolo_' + lang] }}" loading="lazy"><span>{% for c in job.categorie %}<span class="tag">{{ L.cat[c] }}</span>{% endfor %}</span><h3>{{ job['titolo_' + lang] }}</h3>{% if job.luogo %}<span class="cap" style="margin:0">{{ job.luogo }}</span>{% endif %}</a>
+<a class="job-card" data-cat="{{ job.categorie | join(' ') }}" href="{{ L.lavori }}{{ job.slug }}/"><img src="{{ job.copertina | img }}" alt="{{ job['titolo_' + lang] }}" loading="lazy"><span>{% for c in job.categorie %}<span class="tag">{{ L.cat[c] }}</span>{% endfor %}</span><h3>{{ job['titolo_' + lang] }}</h3>{% if job.luogo %}<span class="cap" style="margin:0">{{ job.luogo }}</span>{% endif %}</a>
 {% endmacro %}
