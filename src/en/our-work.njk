@@ -10,5 +10,6 @@ description: "Photos and videos of our jobs: full renovations in Pianoro, bathro
 {% set L = lingue.en %}
 <div class="wrap page-head"><span class="eyebrow">Portfolio</span><h1>Our work</h1><p class="lead">Some recent jobs in Bologna and its province. Open a project to see all its photos and videos.</p></div>
 <section class="band white"><div class="wrap">
+  {% include "filtri.njk" %}
   <div class="gallery">{% for job in lavori %}{{ card(job, L, 'en') }}{% endfor %}</div>
 </div></section>

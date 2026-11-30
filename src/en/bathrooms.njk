@@ -10,7 +10,7 @@ ogimage: bagno4-dopo.jpg
 {% from "macro.njk" import ba, vid %}
 {% set L = lingue.en %}
 {% set pia = lavori | trovaLavoro('pianoro-ristrutturazione-completa') %}
-{% set bv = lavori | trovaLavoro('bagni-finiti-video') %}
+{% set bv = [(lavori | trovaLavoro('bagno-vasca-sostituita-con-doccia')).video[0], (lavori | trovaLavoro('bagni-finiti-video')).video[0]] %}
 <div class="wrap page-head"><span class="eyebrow">Services</span><h1>Bathroom and kitchen renovation in Bologna</h1><p class="lead">We redo bathrooms and kitchens, fully or in part, with new plumbing and finishes chosen together with you.</p></div>
 <section class="band white"><div class="wrap split">
   <div class="stack"><h2>Bathrooms</h2>
@@ -20,13 +20,14 @@ ogimage: bagno4-dopo.jpg
     <p><a class="btn btn-primary" href="/en/quote/">Ask for a free quote</a></p>
   </div>
   <div class="stack">
-    <div class="duo">{% for v in bv.video %}<figure style="margin:0">{{ vid(v, 'en') }}<figcaption class="cap">{{ v.en }}</figcaption></figure>{% endfor %}</div>
+    <div class="duo">{% for v in bv %}{% if v %}<figure style="margin:0">{{ vid(v, 'en') }}<figcaption class="cap">{{ v.en }}</figcaption></figure>{% endif %}{% endfor %}</div>
   </div>
 </div></section>
 <section class="band"><div class="wrap">
   <div class="head"><span class="eyebrow">Before and after</span><h2>Some bathrooms we have redone</h2></div>
   <div class="gallery">
-    {% for job in lavori | perCategoria('bagni') %}{% if job.prima %}<div class="stack" style="gap:8px">{{ ba(job, L, 'en') }}<a href="/en/our-work/{{ job.slug }}/" class="cap" style="margin:0">{{ job.titolo_en }}{% if job.luogo %}, {{ job.luogo }}{% endif %}</a></div>{% endif %}{% endfor %}
+    {% for job in lavori | perCategoria('bagni') %}{% if job.prima and not ('ristrutturazioni' in job.categorie) %}<div class="stack" style="gap:8px">{{ ba(job, L, 'en') }}<a href="/en/our-work/{{ job.slug }}/" class="cap" style="margin:0">{{ job.titolo_en }}{% if job.luogo %}, {{ job.luogo }}{% endif %}</a></div>{% endif %}{% endfor %}
+    <div class="stack" style="gap:8px"><div class="ba"><figure><img src="/media/img/bagno6-prima.jpg" alt="Before: Bathroom in Medicina, part of the full renovation of the house" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="/media/img/bagno6-dopo.jpg" alt="After: Bathroom in Medicina, part of the full renovation of the house" loading="lazy"><figcaption>After</figcaption></figure></div><a href="/en/our-work/ristrutturazione-casa-medicina/" class="cap" style="margin:0">Bathroom in Medicina, part of the full renovation of the house</a></div><div class="stack" style="gap:8px"><div class="ba"><figure><img src="/media/img/bagno7-prima.jpg" alt="Before: Bathroom in Medicina, part of the full renovation of the house" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="/media/img/bagno7-dopo.jpg" alt="After: Bathroom in Medicina, part of the full renovation of the house" loading="lazy"><figcaption>After</figcaption></figure></div><a href="/en/our-work/ristrutturazione-casa-medicina/" class="cap" style="margin:0">Bathroom in Medicina, part of the full renovation of the house</a></div>
   </div>
 </div></section>
 <section class="band white"><div class="wrap split" style="align-items:center">
