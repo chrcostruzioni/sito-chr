@@ -35,3 +35,13 @@ ogimage: bagno4-dopo.jpg
   <div class="stack"><span class="eyebrow">Cucine</span><h2>La cucina di Pianoro</h2><p>Rivestimento, impianti e montaggio della cucina nella casa che abbiamo ristrutturato a Pianoro.</p><p><a class="btn btn-ghost" href="/lavori/pianoro-ristrutturazione-completa/">Guarda il lavoro</a></p></div>
   <figure class="featured-video">{{ vid((pia | video('pianoro-cucina.mp4')), 'it') }}</figure>
 </div></section>
+
+{% set faq = [
+  {d: "Si può sostituire la vasca con una doccia senza rifare tutto il bagno?", r: "Sì, in molti casi si sostituisce solo la vasca con un piatto doccia a filo pavimento e si sistemano le piastrelle intorno. Se però tubi e scarichi sono vecchi, conviene rifarli insieme. Te lo diciamo al sopralluogo."},
+  {d: "Rifate anche gli impianti?", r: "Sì. In un rifacimento completo rinnoviamo scarichi, tubazioni e punti luce, così il bagno nuovo non ha problemi nascosti sotto le piastrelle."},
+  {d: "Si può rifare un bagno senza finestra?", r: "Sì. Nei bagni ciechi è importante un buon aspiratore e una luce ben studiata. Abbiamo già rifatto bagni senza finestra, li trovi in <a href=\"/lavori/\">Lavori realizzati</a>."},
+  {d: "Posso scegliere io piastrelle e sanitari?", r: "Certo. Puoi sceglierli tu, oppure ti consigliamo noi materiali adatti al tuo bagno e al tuo budget. Nel preventivo trovi le voci separate."},
+  {d: "Quanto tempo serve per rifare un bagno?", r: "Dipende da cosa c'è da fare. Dopo il sopralluogo scriviamo nel preventivo anche i tempi previsti, così puoi organizzarti. Come si svolge il lavoro lo spieghiamo nella guida <a href=\"/guide/rifare-il-bagno-fasi-del-lavoro/\">Rifare il bagno, fase per fase</a>."}
+] %}
+{% set faq_eyebrow = "Domande frequenti" %}{% set faq_title = "Bagni e cucine: le domande più comuni" %}{% set faq_band = "grey" %}
+{% include "domande.njk" %}

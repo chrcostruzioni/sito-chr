@@ -51,3 +51,14 @@ ogimage: pia-13.jpg
     {{ card(lavori | trovaLavoro('ristrutturazione-bologna-via-decumana'), L, 'it') }}
   </div>
 </div></section>
+
+{% set faq = [
+  {d: "Da dove si comincia per ristrutturare casa?", r: "Dal sopralluogo gratuito: veniamo a vedere la casa, ascoltiamo cosa vuoi cambiare e ti diciamo cosa si può fare. Poi ti mandiamo un preventivo scritto, voce per voce, con i tempi previsti."},
+  {d: "Serve un permesso per ristrutturare?", r: "Se sposti pareti, apri porte o cambi gli impianti di solito serve una pratica edilizia, spesso la CILA, presentata da un tecnico abilitato. Per pavimenti, piastrelle e sanitari di solito no. Al sopralluogo ti diciamo cosa serve nel tuo caso e lavoriamo con il tuo tecnico o con uno di fiducia. Più dettagli nella guida <a href=\"/guide/ristrutturare-casa-quando-serve-la-cila/\">Quando serve la CILA</a>."},
+  {d: "Posso restare in casa durante i lavori?", r: "Dipende dal lavoro. Con una ristrutturazione completa di solito conviene di no, perché si lavora su impianti, pavimenti e bagni insieme. Per lavori più piccoli si può organizzare il cantiere a zone. Ne parliamo prima di iniziare."},
+  {d: "Chi segue il cantiere?", r: "Un solo referente segue il lavoro dall'inizio alla fine e ti aggiorna sull'avanzamento. Coordiniamo noi le varie lavorazioni, così non devi cercare e mettere d'accordo più ditte."},
+  {d: "Quanto tempo serve per ristrutturare un appartamento?", r: "Dipende da metratura e lavori da fare. Dopo il sopralluogo scriviamo nel preventivo anche i tempi previsti, così sai fin dall'inizio quando la casa sarà pronta."},
+  {d: "Si può usare il bonus ristrutturazione?", r: "Sì, per molti lavori. Nel 2027 la detrazione è del 50% sulla prima casa e del 36% sulle altre. Trovi i dettagli nella pagina <a href=\"/bonus-detrazioni/\">Bonus e detrazioni</a>."}
+] %}
+{% set faq_eyebrow = "Domande frequenti" %}{% set faq_title = "Ristrutturare casa: le domande più comuni" %}{% set faq_band = "white" %}
+{% include "domande.njk" %}

@@ -1,0 +1,15 @@
+---
+layout: base.njk
+lang: it
+permalink: /guide/
+title: "Guide e consigli per chi ristruttura casa | CHR Costruzioni"
+description: "Guide semplici per chi deve ristrutturare casa a Bologna: come si rifà un bagno, quando serve la CILA, cosa fare se il balcone perde acqua."
+---
+<div class="wrap page-head"><span class="eyebrow">Guide</span><h1>Guide e consigli</h1><p class="lead">Le risposte alle domande che ci fanno più spesso i clienti, spiegate in modo semplice.</p></div>
+<section class="band white"><div class="wrap stack" style="max-width:760px">
+  <ul class="list">
+  {%- for p in collections.all | sort(false, false, 'data.title') %}{% if p.data.guida and p.data.lang == 'it' %}
+    <li><a href="{{ p.url }}"><b>{{ p.data.title | replace(' | CHR Costruzioni', '') }}</b></a><br>{{ p.data.description }}</li>
+  {%- endif %}{% endfor %}
+  </ul>
+</div></section>

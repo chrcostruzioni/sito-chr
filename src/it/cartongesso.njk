@@ -26,3 +26,12 @@ servizio: "Lavori in cartongesso"
   <h2>Fa parte di una ristrutturazione?</h2>
   <p>Il cartongesso è spesso una parte di un lavoro più grande. Guarda le nostre <a href="/ristrutturazioni-bologna/">ristrutturazioni complete</a> e i <a href="/lavori/">lavori realizzati</a>.</p>
 </div></section>
+
+{% set faq = [
+  {d: "Una parete in cartongesso è resistente?", r: "Sì, se è fatta bene. Usiamo una struttura metallica e, dove servono, lastre rinforzate. Per appendere pensili o mensole pesanti mettiamo rinforzi dentro la parete già in fase di montaggio."},
+  {d: "Il cartongesso isola dai rumori?", r: "Con lana minerale dentro la parete e doppia lastra si ottiene un buon isolamento acustico tra le stanze."},
+  {d: "Serve un permesso per una parete in cartongesso?", r: "Se crei una stanza nuova cambiando la distribuzione della casa, di solito serve una pratica edilizia come la CILA. Te lo diciamo al sopralluogo."},
+  {d: "Quanto tempo serve?", r: "Molto meno di un muro in mattoni e senza opere pesanti. I tempi esatti li scriviamo nel preventivo."}
+] %}
+{% set faq_eyebrow = "Domande frequenti" %}{% set faq_title = "Cartongesso: le domande più comuni" %}{% set faq_band = "white" %}
+{% include "domande.njk" %}

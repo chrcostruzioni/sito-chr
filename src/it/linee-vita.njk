@@ -26,3 +26,11 @@ servizio: "Installazione linee vita"
   <h2>Rifai anche il tetto?</h2>
   <p>Guarda il nostro lavoro di <a href="/tetti-impermeabilizzazioni-bologna/">rifacimento tetti e impermeabilizzazioni</a> a Bologna e provincia.</p>
 </div></section>
+
+{% set faq = [
+  {d: "Quando è obbligatoria la linea vita?", r: "In Emilia-Romagna di solito è obbligatoria quando si fanno lavori sulla copertura che richiedono una pratica edilizia, per esempio il rifacimento del tetto. Al sopralluogo verifichiamo cosa serve nel tuo caso."},
+  {d: "Cosa ricevo alla fine del lavoro?", r: "Ti consegniamo la documentazione dell'impianto installato, che serve anche al tecnico e per le manutenzioni future."},
+  {d: "Si può installare su un tetto in coppi?", r: "Sì. Scegliamo ancoraggi adatti al tipo di copertura e alla struttura del tetto, in legno o in cemento."}
+] %}
+{% set faq_eyebrow = "Domande frequenti" %}{% set faq_title = "Linee vita: le domande più comuni" %}{% set faq_band = "white" %}
+{% include "domande.njk" %}
