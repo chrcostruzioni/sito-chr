@@ -38,11 +38,16 @@
     <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav id="mainNav" aria-label="{{ L.menu_label }}">
       <ul>
+        {%- set urlServizi %}{% for x in L.servizi %}|{{ x.u.split('#')[0] }}|{% endfor %}{% endset %}{% set inServizi = ('|' + page.url + '|') in urlServizi %}
+        <li class="dd"><button type="button" class="dd-btn" id="ddBtn" aria-expanded="false" aria-controls="ddMenu"{% if inServizi %} aria-current="page"{% endif %}>{{ L.servizi_label }}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="dd-menu" id="ddMenu">
+            {%- for x in L.servizi %}
+            <li><a href="{{ x.u }}"{% if page.url == x.u %} aria-current="page"{% endif %}>{{ x.t }}</a></li>
+            {%- endfor %}
+          </ul>
+        </li>
         {%- for m in L.menu %}
-        <li><a href="{{ m.u }}"{% if page.url == m.u or (m.u != L.home and page.url.startsWith(m.u)) %} aria-current="page"{% endif %}>{{ m.t }}</a></li>
-        {%- if loop.index == 3 %}{% for x in L.menu_extra %}
-        <li class="solo-mobile"><a href="{{ x.u }}">{{ x.t }}</a></li>
-        {%- endfor %}{% endif %}
+        <li><a href="{{ m.u }}"{% if page.url.startsWith(m.u) %} aria-current="page"{% endif %}>{{ m.t }}</a></li>
         {%- endfor %}
       </ul>
     </nav>
@@ -70,7 +75,7 @@
 <footer>
   <div class="wrap cols">
     <div class="stack" style="gap:12px"><img src="/media/img/chr-orizzontale-bianco.svg" alt="CHR Costruzioni" style="height:44px;width:auto"><p>{{ L.footer_text }}</p></div>
-    <div><h3>{{ L.footer_servizi }}</h3><ul>{% for m in L.menu %}{% if loop.index <= 3 %}<li><a href="{{ m.u }}">{{ m.t }}</a></li>{% endif %}{% endfor %}{% for x in L.menu_extra %}<li><a href="{{ x.u }}">{{ x.t }}</a></li>{% endfor %}<li><a href="{{ L.menu[4].u }}">{{ L.bonus_label }}</a></li>{% if lang == 'it' %}<li><a href="/impresa-edile-bologna-provincia/">Dove lavoriamo</a></li>{% endif %}</ul></div>
+    <div><h3>{{ L.footer_servizi }}</h3><ul>{% for x in L.servizi %}<li><a href="{{ x.u }}">{{ x.t }}</a></li>{% endfor %}<li><a href="{{ L.bonus_url }}">{{ L.bonus_label }}</a></li>{% if lang == 'it' %}<li><a href="/impresa-edile-bologna-provincia/">Dove lavoriamo</a></li>{% endif %}</ul></div>
     <div><h3>{{ L.footer_contatti }}</h3><ul><li><a href="tel:{{ I.telefono_link }}">{{ I.telefono }}</a></li><li>{{ I.orari_it if lang == 'it' else I.orari_en }}</li><li><a href="https://www.instagram.com/{{ I.instagram }}/">@{{ I.instagram }}</a></li>{% if I.facebook %}<li><a href="{{ I.facebook }}">Facebook</a></li>{% endif %}<li>{{ I.ragione_sociale }}</li><li>{{ L.piva }} {{ I.piva }}</li></ul></div>
   </div>
 </footer>
@@ -86,6 +91,11 @@
 </dialog>
 <a class="wa" href="https://wa.me/{{ I.whatsapp }}" aria-label="{{ L.wa_label }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>WhatsApp</a>
 <script>
+// Menu Servizi a tendina (su computer); su cellulare l'elenco e sempre aperto dentro il menu.
+(function(){var b=document.getElementById("ddBtn");if(!b)return;var li=b.parentNode;function set(o){li.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");}
+b.addEventListener("click",function(e){e.stopPropagation();set(!li.classList.contains("open"));});
+document.addEventListener("click",function(e){if(!li.contains(e.target))set(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&li.classList.contains("open")){set(false);b.focus();}});})();
 (function(){var n=document.getElementById("mainNav"),b=document.getElementById("menuBtn");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("click",function(e){if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();
 // Ricerca nel sito: legge /search.json e mostra le pagine che contengono le parole cercate.
 (function(){var b=document.getElementById("searchBtn"),d=document.getElementById("searchDlg"),i=document.getElementById("searchIn"),o=document.getElementById("searchOut"),lang=document.documentElement.lang||"it",idx=null;

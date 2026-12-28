@@ -10,5 +10,6 @@ description: "Foto e video dei nostri cantieri: ristrutturazioni complete a Pian
 {% set L = lingue.it %}
 <div class="wrap page-head"><span class="eyebrow">Portfolio</span><h1>Lavori realizzati</h1><p class="lead">Alcuni cantieri recenti a Bologna e provincia. Apri un lavoro per vedere tutte le foto e i video.</p></div>
 <section class="band white"><div class="wrap">
+  {% include "filtri.njk" %}
   <div class="gallery">{% for job in lavori %}{{ card(job, L, 'it') }}{% endfor %}</div>
 </div></section>

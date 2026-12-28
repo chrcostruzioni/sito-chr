@@ -11,7 +11,7 @@ ogimage: bagno4-dopo.jpg
 {% from "macro.njk" import ba, vid, card %}
 {% set L = lingue.it %}
 {% set pia = lavori | trovaLavoro('pianoro-ristrutturazione-completa') %}
-{% set bv = lavori | trovaLavoro('bagni-finiti-video') %}
+{% set bv = [(lavori | trovaLavoro('bagno-vasca-sostituita-con-doccia')).video[0], (lavori | trovaLavoro('bagni-finiti-video')).video[0]] %}
 <div class="wrap page-head"><span class="eyebrow">Servizi</span><h1>Ristrutturazione bagni e cucine a Bologna</h1><p class="lead">Rifacciamo bagni e cucine, completi o in parte, con impianti nuovi e finiture scelte insieme a te.</p></div>
 <section class="band white"><div class="wrap split">
   <div class="stack"><h2>Bagni</h2>
@@ -21,13 +21,14 @@ ogimage: bagno4-dopo.jpg
     <p><a class="btn btn-primary" href="/preventivo/">Richiedi un preventivo gratuito</a></p>
   </div>
   <div class="stack">
-    <div class="duo">{% for v in bv.video %}<figure style="margin:0">{{ vid(v, 'it') }}<figcaption class="cap">{{ v.it }}</figcaption></figure>{% endfor %}</div>
+    <div class="duo">{% for v in bv %}{% if v %}<figure style="margin:0">{{ vid(v, 'it') }}<figcaption class="cap">{{ v.it }}</figcaption></figure>{% endif %}{% endfor %}</div>
   </div>
 </div></section>
 <section class="band"><div class="wrap">
   <div class="head"><span class="eyebrow">Prima e dopo</span><h2>Alcuni bagni che abbiamo rifatto</h2></div>
   <div class="gallery">
-    {% for job in lavori | perCategoria('bagni') %}{% if job.prima %}<div class="stack" style="gap:8px">{{ ba(job, L, 'it') }}<a href="/lavori/{{ job.slug }}/" class="cap" style="margin:0">{{ job.titolo_it }}{% if job.luogo %}, {{ job.luogo }}{% endif %}</a></div>{% endif %}{% endfor %}
+    {% for job in lavori | perCategoria('bagni') %}{% if job.prima and not ('ristrutturazioni' in job.categorie) %}<div class="stack" style="gap:8px">{{ ba(job, L, 'it') }}<a href="/lavori/{{ job.slug }}/" class="cap" style="margin:0">{{ job.titolo_it }}{% if job.luogo %}, {{ job.luogo }}{% endif %}</a></div>{% endif %}{% endfor %}
+    <div class="stack" style="gap:8px"><div class="ba"><figure><img src="/media/img/bagno6-prima.jpg" alt="Prima: Bagno a Medicina, nella ristrutturazione completa della casa" loading="lazy"><figcaption>Prima</figcaption></figure><figure><img src="/media/img/bagno6-dopo.jpg" alt="Dopo: Bagno a Medicina, nella ristrutturazione completa della casa" loading="lazy"><figcaption>Dopo</figcaption></figure></div><a href="/lavori/ristrutturazione-casa-medicina/" class="cap" style="margin:0">Bagno a Medicina, nella ristrutturazione completa della casa</a></div><div class="stack" style="gap:8px"><div class="ba"><figure><img src="/media/img/bagno7-prima.jpg" alt="Prima: Bagno a Medicina, nella ristrutturazione completa della casa" loading="lazy"><figcaption>Prima</figcaption></figure><figure><img src="/media/img/bagno7-dopo.jpg" alt="Dopo: Bagno a Medicina, nella ristrutturazione completa della casa" loading="lazy"><figcaption>Dopo</figcaption></figure></div><a href="/lavori/ristrutturazione-casa-medicina/" class="cap" style="margin:0">Bagno a Medicina, nella ristrutturazione completa della casa</a></div>
   </div>
 </div></section>
 <section class="band white"><div class="wrap split" style="align-items:center">

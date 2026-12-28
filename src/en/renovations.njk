@@ -7,7 +7,7 @@ title: "Apartment and house renovation in Bologna | CHR Costruzioni"
 description: "Turnkey renovations in Bologna: demolition, plumbing and wiring, floors, new openings and finishes. Free quote and one point of contact from start to finish."
 ogimage: pia-13.jpg
 ---
-{% from "macro.njk" import ba, vid %}
+{% from "macro.njk" import ba, vid, card %}
 {% set L = lingue.en %}
 {% set pia = lavori | trovaLavoro('pianoro-ristrutturazione-completa') %}
 <div class="wrap page-head"><span class="eyebrow">Services</span><h1>Full renovations in Bologna</h1><p class="lead">We renovate apartments and houses on a turnkey basis. We handle all the work and the coordination, and you have one point of contact from start to finish.</p></div>
@@ -41,9 +41,15 @@ ogimage: pia-13.jpg
 </div></section>
 <section class="band"><div class="wrap">
   <div class="head"><span class="eyebrow">One job from start to finish</span><h2>Pianoro: the stages of the work</h2><p>{{ pia.descrizione_en }}</p></div>
-  <div class="gallery">
-    {% for f in pia.foto %}<figure><img src="{{ f.file | img }}" alt="{{ f.en }}" loading="lazy"><figcaption>{{ f.en }}</figcaption></figure>{% endfor %}
-    <figure>{{ vid((pia | video('posa-spina-pesce.mp4')), 'en', 'v43') }}<figcaption>{{ (pia | video('posa-spina-pesce.mp4')).en }}</figcaption></figure>
+  <div class="gallery g2">
+    {% for f in pia.foto %}{% if f.file in ['pia-02.jpg', 'pia-08.jpg', 'pia-04.jpg', 'pia-11.jpg'] %}<figure><img src="{{ f.file | img }}" alt="{{ f.en }}" loading="lazy"><figcaption>{{ f.en }}</figcaption></figure>{% endif %}{% endfor %}
   </div>
   <p style="margin-top:24px"><a class="btn btn-ghost" href="/en/our-work/pianoro-ristrutturazione-completa/">All photos and videos from Pianoro</a></p>
+</div></section>
+<section class="band white"><div class="wrap">
+  <div class="head"><span class="eyebrow">More projects</span><h2>Other full renovations</h2></div>
+  <div class="gallery">
+    {{ card(lavori | trovaLavoro('ristrutturazione-casa-medicina'), L, 'en') }}
+    {{ card(lavori | trovaLavoro('ristrutturazione-bologna-via-decumana'), L, 'en') }}
+  </div>
 </div></section>
