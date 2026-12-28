@@ -26,3 +26,12 @@ ogimage: tetto-coppi.jpg
   </div>
   <p style="margin-top:24px"><a class="btn btn-primary" href="/preventivo/">Richiedi un preventivo gratuito</a></p>
 </div></section>
+
+{% set faq = [
+  {d: "Come capisco se il tetto va rifatto?", r: "Macchie di umido sul soffitto, coppi rotti o spostati, infiltrazioni dopo la pioggia forte sono i segnali più comuni. Saliamo a controllare e ti diciamo se basta una riparazione o se conviene rifare il manto."},
+  {d: "Bisogna togliere tutti i coppi?", r: "Non sempre. Se i coppi sono in buono stato li smontiamo, posiamo guaina e isolamento dove serve e li rimontiamo, sostituendo solo quelli rotti."},
+  {d: "Serve una linea vita quando si rifà il tetto?", r: "In Emilia-Romagna, quando si rifà la copertura di solito è obbligatorio installare un sistema anticaduta. Possiamo installarla nello stesso cantiere. Trovi i dettagli nella pagina <a href=\"/linee-vita-bologna/\">Linee vita</a>."},
+  {d: "Ci sono bonus per rifare il tetto?", r: "Spesso sì: il rifacimento del tetto rientra nei lavori di manutenzione straordinaria e, con l'isolamento, anche nel risparmio energetico. Vedi la pagina <a href=\"/bonus-detrazioni/\">Bonus e detrazioni</a>."}
+] %}
+{% set faq_eyebrow = "Domande frequenti" %}{% set faq_title = "Tetti: le domande più comuni" %}{% set faq_band = "grey" %}
+{% include "domande.njk" %}

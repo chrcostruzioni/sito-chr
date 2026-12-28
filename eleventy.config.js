@@ -15,7 +15,11 @@ export default function (cfg) {
     html = html.replace(/<img\b([^>]*?)\ssrc="\/media\/img\/([^"\/]+\.(?:jpe?g|png))"([^>]*)>/gi, (tag, a, nome, b) => {
       if (/srcset=/.test(tag) || !fs.existsSync(path.join(IMG_DIR, nome))) return tag;
       const srcset = WIDTHS.map(w => `${webp(nome, w)} ${w}w`).join(", ");
-      return `<img${a} src="${webp(nome, 1200)}" srcset="${srcset}" sizes="(max-width: 760px) calc(100vw - 32px), 560px"${b}>`;
+      // data-sizes="..." nel tag permette di dire quanto e larga la foto (es. schede su due colonne).
+      const m = tag.match(/\sdata-sizes="([^"]+)"/);
+      const sizes = m ? m[1] : "(max-width: 760px) calc(100vw - 32px), 560px";
+      a = a.replace(/\sdata-sizes="[^"]+"/, ""); b = b.replace(/\sdata-sizes="[^"]+"/, "");
+      return `<img${a} src="${webp(nome, 1200)}" srcset="${srcset}" sizes="${sizes}"${b}>`;
     });
     return html.replace(/poster="\/media\/img\/([^"\/]+\.(?:jpe?g|png))"/gi, (t, nome) =>
       fs.existsSync(path.join(IMG_DIR, nome)) ? `poster="${webp(nome, 1200)}"` : t);

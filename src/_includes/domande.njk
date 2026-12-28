@@ -1,4 +1,4 @@
-<section class="band white" id="domande">
+<section class="band {{ faq_band or 'white' }}" id="domande">
   <div class="wrap">
     <div class="head"><span class="eyebrow">{{ faq_eyebrow }}</span><h2>{{ faq_title }}</h2></div>
     <div class="faq">{% for q in faq %}<details><summary>{{ q.d }}</summary><p>{{ q.r | safe }}</p></details>{% endfor %}</div>

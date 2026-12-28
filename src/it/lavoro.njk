@@ -8,8 +8,8 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/lavori/{{ job.slug }}/"
 eleventyComputed:
-  title: "{{ job.titolo_it }} | CHR Costruzioni"
-  description: "{{ job.descrizione_it | truncate(150) }}"
+  title: "{{ job.titolo_it | safe }} | CHR Costruzioni"
+  description: "{{ job.descrizione_it | truncate(150) | safe }}"
   alt: "/en/our-work/{{ job.slug }}/"
   ogimage: "{{ job.copertina }}"
 ---

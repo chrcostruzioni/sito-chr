@@ -34,3 +34,12 @@ ogimage: bagno4-dopo.jpg
   <div class="stack"><span class="eyebrow">Kitchens</span><h2>The Pianoro kitchen</h2><p>Wall tiling, plumbing and kitchen fitting in the house we renovated in Pianoro.</p><p><a class="btn btn-ghost" href="/en/our-work/pianoro-ristrutturazione-completa/">See the project</a></p></div>
   <figure class="featured-video">{{ vid((pia | video('pianoro-cucina.mp4')), 'en') }}</figure>
 </div></section>
+
+{% set faq = [
+  {d: "Can you replace a bathtub with a shower without redoing the whole bathroom?", r: "Often yes: we replace the tub with a floor-level shower tray and fix the tiles around it. If pipes and drains are old, it's better to redo them at the same time. We'll tell you at the site visit."},
+  {d: "Do you also redo the plumbing?", r: "Yes. In a full makeover we renew drains, pipes and electrical points, so there are no hidden problems under the new tiles."},
+  {d: "Can I choose the tiles and fixtures myself?", r: "Of course. You can choose them yourself, or we can suggest materials that suit your bathroom and budget."},
+  {d: "How long does a bathroom take?", r: "It depends on the work. After the site visit we write the expected timing in the quote."}
+] %}
+{% set faq_eyebrow = "FAQ" %}{% set faq_title = "Bathrooms and kitchens: common questions" %}{% set faq_band = "grey" %}
+{% include "domande.njk" %}

@@ -53,3 +53,13 @@ ogimage: pia-13.jpg
     {{ card(lavori | trovaLavoro('ristrutturazione-bologna-via-decumana'), L, 'en') }}
   </div>
 </div></section>
+
+{% set faq = [
+  {d: "Where do we start?", r: "With a free site visit: we come to see the house, listen to what you want to change and tell you what can be done. Then we send you a written, itemised quote with the expected timing."},
+  {d: "Do I need a permit to renovate?", r: "If you move walls, open doorways or change the systems, you usually need a building notice (often a CILA), filed by a qualified technician. For floors, tiles and fixtures you usually don't. We tell you what your case needs at the site visit."},
+  {d: "Who manages the work?", r: "One contact person follows the job from start to finish and keeps you updated. We coordinate the different trades, so you don't have to find and organise several companies."},
+  {d: "Can I use the renovation tax bonus?", r: "Yes, for many works. In 2027 the deduction is 50% on your main home and 36% on other homes. See <a href=\"/en/tax-bonuses/\">Tax bonuses</a>."},
+  {d: "Do you speak English?", r: "Yes. We can follow you in English from the site visit to the handover."}
+] %}
+{% set faq_eyebrow = "FAQ" %}{% set faq_title = "Renovating a home: common questions" %}{% set faq_band = "grey" %}
+{% include "domande.njk" %}
